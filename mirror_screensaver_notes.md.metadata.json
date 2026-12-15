@@ -1,0 +1,5 @@
+{
+  "summary":  "Added a Quick Reference section documenting how to get all parameters, get a specific parameter, and set a specific parameter via Wi-Fi CGI and SD card config, including HTTP caveats and known property names.",
+  "updatedAt":  "2026-12-15T08:07:25.889269300Z",
+  "userFacing":  true
+}

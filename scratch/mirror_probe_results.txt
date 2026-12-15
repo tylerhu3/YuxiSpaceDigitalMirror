@@ -1,0 +1,79 @@
+﻿=== Mirror Probe Log: 2026-12-14 23:30:18 ===
+Target: http://192.168.43.1/cgi-bin/Config.cgi
+
+--- STEP 0: Connectivity & Initial State ---
+Initial ScreenSaverTime -> [200] 25 | 0 | OK | Camera.Menu.ScreenSaverTime=60 |  |  | 0 |  |
+
+--- STEP 1: Read-Only Property & Endpoint Dump ---
+GET http://192.168.43.1/
+  -> [302] <html><head></head><body> |         This document has moved to a new <a href="http://192.168.43.1/index.html">location</a>. |         Please update your documents to reflect the new location. |         </body></html> |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi
+  -> [500] <html> |     <head><title>Document Error: Internal Server Error</title></head> |     <body> |         <h2>Access Error: Internal Server Error</h2> |     </body> | </html> |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=*
+  -> [200] 4c | Camera.Menu.8567=ms;88XX;LL02;LL02;01;D30;1.1;v1.0;54:77:87:d1:fb:58 |  |  | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.*
+  -> [200] 504 | 0 | OK | Usage ./CGI_PROCESS.sh {no this parameter} | Camera.Menu.8567=ms;88XX;LL02;LL02;01;D30;1.1;v1.0;54:77:87:d1:fb:58 |  |  | Camera.Menu.AUTO_BRIGHTNESS_ENABLE=0 | Camera.Menu.AdaptMode=1 | Camera.Menu.AudioPlay=1 | Camera.Menu.BootGuide=0 | Camera.Menu.Brightness=20 | Camera.Menu.BrightnessSaved=20 | Camera.Menu.DateLogoStamp=DATELOGO | Camera.Menu.DeviceCapability=000010013 | Camera.Menu.FWversion=YUXI SPACE_20231102 | Camera.Menu.Flicker=60HZ | Camera.Menu.Language=0 | Camera.Menu.LoopingVideo=1MIN | Camera.Menu.MicSens=70 | Camera.Menu.ParkingGuideLine=1 | Camera.Menu.PhoneMode=1 | Camera.Menu.PowerSupplyMode=1 | Camera.Menu.RearStarus=ON | Camera.Menu.SD0=READY | Camera.Menu.SDInfo=ON | Camera.Menu.ScreenSaverTime=60 | Camera.Menu.SoundRecord=OFF | Camera.Menu.Speech.IsSupportCn=1 | Camera.Menu.Speech.IsSupportEn=0 | Camera.Menu.VoiceControl=ON | Camera.Menu.SpeedStamp=0 | Camera.Menu.TimeStampLogoTXT=DATELOGO | Camera.Menu.TimelapseTime=OFF | Camera.Menu.VideoRes=1080P30fps | Camera.Menu.VoiceSwitchMute=0 | Camera.Menu.WiFi=ON | Camera.Menu.sp=LELIAN | Camera.Operator.CameraMove_Y2=283 | Camera.Operator.DisPlayMode=2 | Camera.Operator.HalfDisPlayMode=7 | Camera.Operator.VideoMirror_H0=1 | Camera.Preview.Adas.FCWS=0 | Camera.Preview.Adas.LDWS=0 | Camera.Preview.Adas.SAG=0 | Camera.Preview.RTSP.av=4 | Camera.Preview.Source.1.Camid=front | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Operator.*
+  -> [200] 5 | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Preview.*
+  -> [200] 35 | 0 | OK | Usage ./CGI_PROCESS.sh {no this parameter} | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Net.*
+  -> [200] 5 | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=UI.*
+  -> [200] 5 | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=system.*
+  -> [200] 5 | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=wireless.*
+  -> [200] 5 | 0 | OK |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.ScreenSaver
+  -> [200] 1f | 0 | OK | Camera.Menu.ScreenSaver= |  |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.LCDPowerSave
+  -> [200] 20 | 0 | OK | Camera.Menu.LCDPowerSave= |  |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.PowerOffDelay
+  -> [200] 21 | 0 | OK | Camera.Menu.PowerOffDelay= |  |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.AutoPowerOff
+  -> [200] 20 | 0 | OK | Camera.Menu.AutoPowerOff= |  |  | 0 |  |
+GET http://192.168.43.1/cgi-bin/Config.cgi?action=get&property=Camera.Menu.Backlight
+  -> [200] 1d | 0 | OK | Camera.Menu.Backlight= |  |  | 0 |  |
+
+--- STEP 2: Touchscreen Menu Mapping (Optional) ---
+UI Label 'Off' -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=0 |  |  | 0 |  |
+UI Label '1min' -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=2 |  |  | 0 |  |
+UI Label '2min' -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=4 |  |  | 0 |  |
+UI Label '3min' -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=6 |  |  | 0 |  |
+
+--- STEP 3: Automated Set/Get Sweep on Camera.Menu.ScreenSaverTime ---
+SET '0' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=0 |  |  | 0 |  |
+SET '1' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=1 |  |  | 0 |  |
+SET '2' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=2 |  |  | 0 |  |
+SET '3' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=3 |  |  | 0 |  |
+SET '4' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=4 |  |  | 0 |  |
+SET '5' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=5 |  |  | 0 |  |
+SET '6' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=6 |  |  | 0 |  |
+SET '7' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=7 |  |  | 0 |  |
+SET '8' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=8 |  |  | 0 |  |
+SET '9' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 24 | 0 | OK | Camera.Menu.ScreenSaverTime=9 |  |  | 0 |  |
+SET '10' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 25 | 0 | OK | Camera.Menu.ScreenSaverTime=10 |  |  | 0 |  |
+SET '30' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 25 | 0 | OK | Camera.Menu.ScreenSaverTime=30 |  |  | 0 |  |
+SET '60' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 25 | 0 | OK | Camera.Menu.ScreenSaverTime=60 |  |  | 0 |  |
+SET '180' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=180 |  |  | 0 |  |
+SET '300' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=300 |  |  | 0 |  |
+SET '600' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=600 |  |  | 0 |  |
+SET '1800' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 27 | 0 | OK | Camera.Menu.ScreenSaverTime=1800 |  |  | 0 |  |
+SET 'OFF' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=OFF |  |  | 0 |  |
+SET '10S' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=10S |  |  | 0 |  |
+SET '30S' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 26 | 0 | OK | Camera.Menu.ScreenSaverTime=30S |  |  | 0 |  |
+SET '10SEC' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=10SEC |  |  | 0 |  |
+SET '30SEC' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=30SEC |  |  | 0 |  |
+SET '1MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 27 | 0 | OK | Camera.Menu.ScreenSaverTime=1MIN |  |  | 0 |  |
+SET '2MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 27 | 0 | OK | Camera.Menu.ScreenSaverTime=2MIN |  |  | 0 |  |
+SET '3MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 27 | 0 | OK | Camera.Menu.ScreenSaverTime=3MIN |  |  | 0 |  |
+SET '5MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 27 | 0 | OK | Camera.Menu.ScreenSaverTime=5MIN |  |  | 0 |  |
+SET '10MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=10MIN |  |  | 0 |  |
+SET '15MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=15MIN |  |  | 0 |  |
+SET '30MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=30MIN |  |  | 0 |  |
+
+--- STEP 4: Final Value Selection ---
+FINAL SET '30MIN' -> [200] 5 | 0 | OK |  | 0 |  |  ||  GET -> [200] 28 | 0 | OK | Camera.Menu.ScreenSaverTime=30MIN |  |  | 0 |  |
+
+=== Done! Results saved to: C:\Users\tyler\.gemini\antigravity\brain\d7405f35-2ae8-45d7-89f7-90fb2f76245a\scratch\mirror_probe_results.txt ===
